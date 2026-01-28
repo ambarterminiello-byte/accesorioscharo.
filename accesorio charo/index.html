@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHARO | Accesorios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hormigon: #b0b0b0;
+            --crema: #f4f1ea;
+            --beige: #e5e0d3;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+            --font-main: 'Inter', sans-serif;
+            --radius-fotos: 35px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: var(--font-main); 
+            margin: 0; padding: 0; 
+            background-color: var(--crema); 
+            color: var(--negro); 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- PORTADA (HERO) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('https://www.transparenttextures.com/patterns/concrete-wall.png'),
+                        var(--hormigon); 
+            background-size: auto, cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--blanco);
+            font-size: clamp(3rem, 15vw, 8.5rem);
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: revealTitle 2s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            color: var(--blanco);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1.2s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            color: var(--blanco);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            animation: bounce 2.5s infinite;
+        }
+
+        /* --- SECCIÓN MANIFIESTO --- */
+        .manifesto {
+            padding: 100px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .manifesto-item h3 {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 15px;
+            border-left: 2px solid var(--negro);
+            padding-left: 15px;
+        }
+
+        .manifesto-item p { font-size: 1rem; line-height: 1.8; font-weight: 300; }
+
+        /* --- BANNER INFO --- */
+        .info-bar { 
+            background-color: var(--beige); 
+            padding: 80px 20px; 
+            margin-top: 40px;
+        }
+        .info-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .info-item h4 { font-size: 0.65rem; letter-spacing: 3px; color: #777; margin-bottom: 10px; text-transform: uppercase;}
+        .info-item p { font-size: 0.85rem; line-height: 1.6; margin: 0; }
+
+        /* --- CATALOGO --- */
+        .container { max-width: 1200px; margin: 100px auto; padding: 0 25px; }
+        h2 { 
+            text-align: center; text-transform: uppercase; 
+            letter-spacing: 15px; margin-bottom: 80px; 
+            font-weight: 200; font-size: 1.4rem;
+        }
+
+        .grid-productos { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 50px; 
+        }
+        
+        .producto { 
+            background: transparent; 
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.9s ease-out;
+        }
+        .producto.visible { opacity: 1; transform: translateY(0); }
+
+        .img-container {
+            width: 100%; aspect-ratio: 4 / 5;
+            overflow: hidden; background-color: #e0e0e0;
+            border-radius: var(--radius-fotos);
+        }
+        .producto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s cubic-bezier(0.2, 1, 0.3, 1); }
+        .producto:hover img { transform: scale(1.08); }
+
+        .producto h3 { margin: 25px 0 8px 10px; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 400;}
+        .producto .precio { font-weight: 700; margin-left: 10px; margin-bottom: 20px; display: block; font-size: 0.9rem;}
+
+        .btn-agregar { 
+            background-color: transparent; color: var(--negro); 
+            border: 1px solid var(--negro); padding: 16px; 
+            cursor: pointer; width: 100%; text-transform: uppercase;
+            font-size: 0.65rem; letter-spacing: 3px;
+            border-radius: 50px; transition: all 0.4s;
+        }
+        .btn-agregar:hover { background-color: var(--negro); color: var(--blanco); }
+
+        /* --- SECCIÓN CUIDADOS --- */
+        .cuidados {
+            background-color: var(--beige);
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .cuidados-grid {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .cuidado-item h4 { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
+        .cuidado-item p { font-size: 0.85rem; line-height: 1.6; opacity: 0.8; }
+
+        /* --- UI ELEMENTS --- */
+        .cart-icon { 
+            position: fixed; bottom: 40px; right: 40px; 
+            background-color: var(--negro); color: white; 
+            padding: 20px 30px; cursor: pointer; z-index: 1000; 
+            border-radius: 50px; font-size: 0.7rem; letter-spacing: 3px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(26,26,26,0.98); z-index: 2000; 
+            align-items: center; justify-content: center; backdrop-filter: blur(8px);
+        }
+        .modal-content { background: var(--crema); width: 90%; max-width: 450px; padding: 50px; border-radius: 40px; }
+
+        footer { padding: 80px 20px; text-align: center; background-color: var(--crema); border-top: 1px solid rgba(0,0,0,0.05); }
+        footer a { color: var(--negro); text-decoration: none; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid var(--negro); padding-bottom: 5px; }
+        
+        @keyframes revealTitle {
+            0% { opacity: 0; letter-spacing: 0px; transform: translateY(30px); }
+            100% { opacity: 1; letter-spacing: 25px; transform: translateY(0); }
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.8rem; animation: revealTitleMobile 2s forwards; }
+            @keyframes revealTitleMobile {
+                0% { opacity: 0; letter-spacing: 5px; transform: translateY(20px); }
+                100% { opacity: 1; letter-spacing: 12px; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Charo</h1>
+        <p>Complementos con el alma</p>
+        <div class="scroll-indicator">DESCUBRIR ↓</div>
+    </section>
+
+    <section class="manifesto">
+        <h2 style="text-align: left; margin-bottom: 20px; letter-spacing: 5px;">Esencia</h2>
+        <div class="manifesto-grid">
+            <div class="manifesto-item">
+                <h3>Identidad</h3>
+                <p>Nacimos en <strong>La Plata</strong>, Buenos Aires. Charo surge de la geometría y la fuerza de nuestra ciudad, traduciendo ese espíritu en accesorios minimalistas y atemporales.</p>
+            </div>
+            <div class="manifesto-item">
+                <h3>El Método</h3>
+                <p>Creemos en el consumo consciente. Por eso trabajamos exclusivamente por <strong>encargue</strong>, asegurando que cada pieza sea cuidada y entregada en mano en nuestros puntos de encuentro.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="info-bar">
+        <div class="info-grid">
+            <div class="info-item">
+                <h4>PAGOS</h4>
+                <p>Efectivo o Transferencia.<br><small>Coordinamos por privado.</small></p>
+            </div>
+            <div class="info-item">
+                <h4>LA PLATA</h4>
+                <p>Punto de encuentro a convenir.<br>Sin cargo en Casco Urbano.</p>
+            </div>
+            <div class="info-item">
+                <h4>PEDIDOS</h4>
+                <p>Venta por encargo.<br>Calidad sobre cantidad.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="catalogo">
+        <h2>Colección</h2>
+        <div class="grid-productos" id="contenedor-productos"></div>
+    </div>
+
+    <section class="cuidados">
+        <h3 style="letter-spacing: 10px; text-transform: uppercase; font-weight: 200;">Cuidado de tus piezas</h3>
+        <div class="cuidados-grid">
+            <div class="cuidado-item">
+                <h4>Evitar Químicos</h4>
+                <p>No expongas tus accesorios a perfumes o cremas para mantener su brillo.</p>
+            </div>
+            <div class="cuidado-item">
+                <h4>Guardado</h4>
+                <p>Mantené tus piezas en lugares secos y separadas para evitar el roce.</p>
+            </div>
+            <div class="cuidado-item">
+                <h4>Limpieza</h4>
+                <p>Usá un paño suave y seco para quitar restos de humedad después de cada uso.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="margin-bottom: 30px; letter-spacing: 2px; font-size: 0.65rem; opacity: 0.6;">CONECTA CON NOSOTROS</p>
+        <a href="https://instagram.com/accesorios.charo" target="_blank">@ACCESORIOS.CHARO</a>
+    </footer>
+
+    <div class="cart-icon" onclick="abrirCarrito()">
+        PEDIDO (<span id="contador-carrito">0</span>)
+    </div>
+
+    <div class="modal" id="modal-carrito">
+        <div class="modal-content">
+            <h3 style="text-transform: uppercase; letter-spacing: 4px; font-weight: 200; margin-bottom: 30px;">Tu Selección</h3>
+            <div id="lista-items" style="margin-bottom: 30px;"></div>
+            <div style="font-weight: 700; margin-bottom: 30px; font-size: 1.2rem; text-align: right;">TOTAL: $<span id="total-precio">0</span></div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="display:block; font-size: 0.6rem; margin-bottom: 8px; font-weight: 700; letter-spacing: 1px;">NOMBRE</label>
+                <input type="text" id="nombre-cliente" style="width:100%; padding:15px; border: 1px solid #000; border-radius: 50px; background: transparent; outline: none;">
+            </div>
+
+            <button class="btn-agregar" style="background: var(--negro); color: white;" onclick="enviarPedidoWhatsapp()">CONFIRMAR PEDIDO</button>
+            <center><button onclick="cerrarCarrito()" style="background:none; border:none; cursor:pointer; font-size: 0.6rem; letter-spacing: 2px; text-decoration: underline; margin-top: 25px; opacity: 0.5;">CERRAR</button></center>
+        </div>
+    </div>
+
+    <script>
+        const productos = [
+            { id: 1, nombre: "Jazmin", precio: 6500, imagen: "fotos/jazmin.png" },
+            { id: 2, nombre: "Gaia", precio: 6200, imagen: "fotos/gaia.png" },
+            { id: 3, nombre: "Elsa", precio: 5800, imagen: "fotos/elsa.png" },
+            { id: 4, nombre: "Tina", precio: 6100, imagen: "fotos/Tina.png" },
+            { id: 5, nombre: "Aurora", precio: 6500, imagen: "fotos/aurora.png" },
+            { id: 6, nombre: "Hada", precio: 6500, imagen: "fotos/Hada.png" },
+            { id: 7, nombre: "Ambar", precio: 4500, imagen: "fotos/ambar.png" },
+            { id: 8, nombre: "Martu", precio: 5500, imagen: "fotos/martu.png" },
+            { id: 9, nombre: "Anna", precio: 5200, imagen: "fotos/anna.png" },
+            { id: 10, nombre: "ZO", precio: 6500, imagen: "fotos/zo.png" },
+            { id: 11, nombre: "Lola", precio: 5500, imagen: "fotos/Lola.png" },
+            { id: 12, nombre: "Agus", precio: 6500, imagen: "fotos/agus.png" },
+            { id: 13, nombre: "Ari", precio: 7000, imagen: "fotos/ari.png" },
+            { id: 14, nombre: "Laila", precio: 6500, imagen: "fotos/laila.png" },
+            { id: 15, nombre: "Lali", precio: 6500, imagen: "fotos/lali.png" },
+            { id: 16, nombre: "Ludo", precio: 7000, imagen: "fotos/ludo.png" },
+            { id: 17, nombre: "Lu", precio: 6500, imagen: "fotos/lu.png" },
+            { id: 18, nombre: "Gina", precio: 6500, imagen: "fotos/gina.png" },
+            { id: 19, nombre: "Vitt", precio: 8500, imagen: "fotos/vitt.png" },
+            { id: 20, nombre: "Anillo A", precio: 9000, imagen: "fotos/anillo5.png" },
+            { id: 21, nombre: "Anillo B", precio: 7500, imagen: "fotos/anillo8.png" },
+            { id: 22, nombre: "Anillo C", precio: 7500, imagen: "fotos/anillo4.png" },
+            { id: 23, nombre: "Anillo D", precio: 7500, imagen: "fotos/anillo3.png" },
+            { id: 24, nombre: "Anillo E", precio: 6500, imagen: "fotos/anillo2.png" },
+            { id: 25, nombre: "Anillo F", precio: 6500, imagen: "fotos/anillo1.png" },
+            { id: 26, nombre: "Anillo G", precio: 7500, imagen: "fotos/snillo6.png" },
+            { id: 27, nombre: "Anillo H", precio: 6500, imagen: "fotos/snillo7.png" },
+            { id: 28, nombre: "Pulsera A", precio: 7500, imagen: "fotos/pulsera1.png" },
+            { id: 29, nombre: "Pulsera B", precio: 7000, imagen: "fotos/pulsera2.png" },
+            { id: 30, nombre: "Pulsera C", precio: 8500, imagen: "fotos/pulsera3.png" },
+            { id: 31, nombre: "Cadena A", precio: 7500, imagen: "fotos/cadena1.png" },
+            { id: 32, nombre: "Cadena B", precio: 7000, imagen: "fotos/cadena2.png" },
+            { id: 33, nombre: "Ali", precio: 6500, imagen: "fotos/ali.png" }
+        ];
+
+        const tuNumeroDeWhatsapp = "5492216902707"; 
+        let carrito = [];
+
+        function renderizarProductos() {
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = productos.map(p => `
+                <div class="producto">
+                    <div class="img-container">
+                        <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/400x500?text=CHARO+ITEM'">
+                    </div>
+                    <h3>${p.nombre}</h3>
+                    <span class="precio">$${p.precio}</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito(${p.id})">Añadir</button>
+                </div>
+            `).join('');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.producto').forEach(p => observer.observe(p));
+        }
+
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id);
+            carrito.push(producto);
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            document.getElementById('contador-carrito').innerText = carrito.length;
+            const lista = document.getElementById('lista-items');
+            let total = 0;
+            if (carrito.length === 0) {
+                lista.innerHTML = '<p style="font-size:0.75rem; text-align:center; opacity:0.5;">Vacío.</p>';
+            } else {
+                lista.innerHTML = carrito.map((p, index) => {
+                    total += p.precio;
+                    return `<div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:0.8rem;">
+                        ${p.nombre} <span>$${p.precio} <button onclick="eliminarItem(${index})" style="background:none; border:none; color:red; cursor:pointer; margin-left:10px;">✕</button></span>
+                    </div>`;
+                }).join('');
+            }
+            document.getElementById('total-precio').innerText = total;
+        }
+
+        function eliminarItem(index) {
+            carrito.splice(index, 1);
+            actualizarCarritoUI();
+        }
+
+        function abrirCarrito() { document.getElementById('modal-carrito').style.display = 'flex'; }
+        function cerrarCarrito() { document.getElementById('modal-carrito').style.display = 'none'; }
+
+        function enviarPedidoWhatsapp() {
+            if (carrito.length === 0) return alert("Selección vacía");
+            const nombre = document.getElementById('nombre-cliente').value;
+            if (!nombre) return alert("Ingresa tu nombre");
+
+            let mensaje = `Hola! Soy *${nombre}*. Me gustaría encargar estas piezas de Charo:%0A%0A`;
+            let total = 0;
+            carrito.forEach(p => {
+                mensaje += `- ${p.nombre} ($${p.precio})%0A`;
+                total += p.precio;
+            });
+            mensaje += `%0A*Total: $${total}*`;
+            window.open(`https://wa.me/${tuNumeroDeWhatsapp}?text=${mensaje}`, '_blank');
+        }
+
+        renderizarProductos();
+    </script>
+</body>
+</html>
